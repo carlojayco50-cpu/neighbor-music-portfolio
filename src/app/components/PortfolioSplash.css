@@ -1,0 +1,51 @@
+/* Approved original-art animation, shared journal ink in both themes. */
+.has-portfolio-splash .hero-illustration .guitar-art { visibility: hidden; }
+.portfolio-splash { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; pointer-events:auto; overflow:hidden; color:var(--ink); }
+.splash-paper { position:absolute; inset:0; background:var(--paper); background-image:repeating-linear-gradient(transparent 0 31px,var(--ruling) 31px 32px); transition:opacity .5s ease; }
+.splash-paper::after { content:''; position:absolute; inset:0; background:url('/images/crumpled-yellow-paper.jpg') center/900px auto; opacity:.18; mix-blend-mode:multiply; }
+:root[data-theme="dark"] .splash-paper::after { opacity:.035; mix-blend-mode:screen; }
+.splash-composition { position:relative; text-align:center; }
+.splash-portrait { position:relative; width:min(600px,65svh,70vw); aspect-ratio:500/497; margin:auto; }
+.splash-drawing { position:absolute; inset:0; transform-origin:center; }
+.splash-drawing svg { display:block; width:100%; height:100%; overflow:visible; }
+.splash-brand { margin:12px 0 0; font:700 clamp(25px,3.6vw,36px)/1.2 var(--display); letter-spacing:-.025em; }
+.splash-tagline { margin:9px 0 0; font:14px/1.5 var(--body); color:var(--muted); }
+@media(min-width:1001px) {
+  .splash-brand { font-size:clamp(40px,4vw,54px); }
+  .splash-tagline { font-size:18px; }
+}
+.portfolio-splash .particle { position:absolute; left:var(--x); top:var(--y); font:var(--size)/1 var(--mono); opacity:0; pointer-events:none; white-space:nowrap; }
+.portfolio-splash .particle.note { font-family:Georgia,serif; }
+.portfolio-splash .face-cover,.portfolio-splash .smile { opacity:0; }
+.portfolio-splash .smile { fill:none; stroke:currentColor; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+.portfolio-splash .head-rig { transform-box:view-box; transform-origin:183px 226px; }
+.portfolio-splash .glasses-lens { transform-box:view-box; transform-origin:179px 159px; }
+.portfolio-splash.running .head-rig { animation:splash-natural-head 2s linear both; }
+.portfolio-splash.running .glasses-lens { animation:splash-glasses-wink 2s linear both; }
+.portfolio-splash.running .mouth-cut { animation:splash-mouth-cut 2s linear both; }
+.portfolio-splash.running .smile { animation:splash-natural-smile 2s linear both; }
+.portfolio-splash.running .particle { animation:splash-natural-drift 1.5s linear .5s both; }
+.portfolio-splash.is-departing .splash-paper,.portfolio-splash.is-departing .splash-brand,.portfolio-splash.is-departing .splash-tagline { opacity:0; transition:opacity .5s ease; }
+.portfolio-splash.is-departing:not(.is-landing) .splash-drawing { opacity:0; transition:opacity .5s ease; }
+@media(max-width:1000px) { .splash-portrait { width:min(350px,52svh,76vw); } }
+@media(prefers-reduced-motion:reduce) { .portfolio-splash.running .head-rig,.portfolio-splash.running .glasses-lens { animation:none; } .portfolio-splash.running .mouth-cut,.portfolio-splash.running .smile,.portfolio-splash.running .particle { animation:none; opacity:0; } .portfolio-splash.is-departing { opacity:0; transition:opacity .25s ease; } }
+@keyframes splash-natural-head{
+0%,16%{transform:translate3d(0,0,0) rotate(0deg);animation-timing-function:cubic-bezier(.42,0,.58,1)}
+24%{transform:translate3d(.1px,.35px,0) rotate(.2deg);animation-timing-function:cubic-bezier(.25,.1,.35,1)}
+36%{transform:translate3d(-.45px,-.15px,0) rotate(-1.05deg);animation-timing-function:cubic-bezier(.4,0,.5,1)}
+54%{transform:translate3d(-.3px,-.1px,0) rotate(-.75deg);animation-timing-function:cubic-bezier(.4,0,.4,1)}
+83%,100%{transform:translate3d(0,0,0) rotate(0deg)}}
+@keyframes splash-glasses-wink{
+0%,19%{transform:scaleY(1) skewX(0deg);animation-timing-function:cubic-bezier(.4,0,.65,1)}
+26%,34%{transform:scaleY(.1) skewX(-4deg);animation-timing-function:cubic-bezier(.15,.5,.3,1)}
+44%,100%{transform:scaleY(1) skewX(0deg)}}
+@keyframes splash-mouth-cut{0%,23%{opacity:0}33%,76%{opacity:1}97%,100%{opacity:0}}
+@keyframes splash-natural-smile{
+0%,23%{opacity:0;d:path('M175 195 Q187 199 200 192 M174 194 L173 195');animation-timing-function:cubic-bezier(.3,0,.35,1)}
+41%,73%{opacity:1;d:path('M173 194 Q188 204 203 191 M172 192 L170 195');animation-timing-function:cubic-bezier(.4,0,.55,1)}
+97%,100%{opacity:0;d:path('M175 195 Q187 199 200 192 M174 194 L173 195')}}
+@keyframes splash-natural-drift{
+0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}
+12%{opacity:.85}
+74%{opacity:.8}
+100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--turn))}}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560" fill="none">
+  <g stroke="#29251b" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="8" d="M166 138c-3-59 23-103 78-107 55-4 91 38 89 100l-8 55c-8 44-36 71-78 73-44 2-73-27-79-69z"/>
+    <path stroke-width="9" d="M164 133c-13-47 2-91 36-109 13 11 25 9 39-5 14 12 31 13 50 2 12 12 28 15 48 11 17 34 14 77-4 108-13-28-25-45-45-54-27 23-67 33-112 26-2 8-6 16-12 21z" fill="#29251b"/>
+    <path stroke-width="7" d="M187 160c15-17 34-19 51-5m43-1c17-18 37-19 52-4"/>
+    <path stroke-width="6" d="M191 164c18-11 34-11 50 0m43-1c16-11 34-11 49 0"/>
+    <path stroke-width="5" d="M252 175l-7 30 18 3m-29 26c18 11 39 11 56-1"/>
+    <path stroke-width="7" d="M229 259v30m63-32v35m-76 5c-42 8-70 28-85 67l-17 89m175-153c44 8 68 31 79 70l12 77"/>
+    <path stroke-width="9" d="M123 351c34-24 75-31 115-22 41 9 72 35 94 76l-27 79-137-4-45-54z" fill="#e9d750"/>
+    <path stroke-width="10" d="M87 366l190 107m-203-88l190 108m-177-130l187 105"/>
+    <path stroke-width="6" d="M66 343l197 111m-182-135l193 109"/>
+    <path stroke-width="8" d="M262 461c4-41 26-70 61-77 15-3 29 7 31 22 2 18-13 31-9 49 4 18 28 24 25 48-4 27-40 38-67 29-35-12-45-39-41-71z" fill="#e9d750"/>
+    <path stroke-width="5" d="M90 364l-29 15m42-28l-28 17m47-18l-27 18m48-8l-27 17m48-6l-27 18m49-7l-27 18m48-6l-27 18m50-8l-26 18"/>
+    <path stroke-width="6" d="M164 505l-8 32m105-30l-4 30m-116 0l28 1m72 0l28 0"/>
+    <path stroke="#ad4c2b" stroke-width="5" d="M399 123l14-57m10 59l34-47m-24 56l51-25m-48 37l57-2"/>
+  </g>
+  <text x="327" y="208" fill="#29251b" font-family="Comic Sans MS, cursive" font-size="46" font-style="italic" transform="rotate(-8 327 208)">Nebor</text>
+  <path d="M324 218c41 5 77-1 109-17" stroke="#29251b" stroke-width="3" stroke-linecap="round"/>
+</svg>

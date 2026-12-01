@@ -114,6 +114,7 @@ export function VhsArchive({
     stageW: 900,
     stageH: 400,
     wheelSnapTimer: 0,
+    lastCaptionSwap: 0,
   })
 
   const [activeIndex, setActiveIndex] = useState(initialIndex)
@@ -126,12 +127,16 @@ export function VhsArchive({
     if (music.playing && music.track) music.listen(music.track)
   }, [music])
 
-  // Masked slide caption swap (Web Animations API — no opacity fade)
+  // Masked slide caption swap (Web Animations API — max 2 items in mask, instant swap on rapid <220ms scrub)
   const swapCaption = useCallback((idx: number, dir: number) => {
     const video = youtubeVideos[idx]
     if (!video) return
     const meta = VHS_META[video.id] ?? { color: '#2c2a26', dark: true, year: '2022', mood: 'ORIGINAL' }
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const now = performance.now()
+    const elapsed = now - engine.current.lastCaptionSwap
+    engine.current.lastCaptionSwap = now
+    const instant = reduced || dir === 0 || (elapsed > 0 && elapsed < 220)
     const d = dir === 0 ? 1 : Math.sign(dir)
 
     const animateSlot = (host: HTMLDivElement | null, text: string) => {
@@ -140,23 +145,40 @@ export function VhsArchive({
       const next = document.createElement('span')
       next.className = 'vhs-mask-item'
       next.textContent = text
-      host.appendChild(next)
 
-      if (reduced) {
-        olds.forEach(el => el.remove())
+      if (instant) {
+        olds.forEach(el => {
+          el.getAnimations().forEach(a => a.cancel())
+          el.remove()
+        })
+        host.appendChild(next)
         return
       }
+
+      // Keep at most ONE outgoing item; discard any older overlapping items immediately
+      const leaving = olds.pop()
+      olds.forEach(el => {
+        el.getAnimations().forEach(a => a.cancel())
+        el.remove()
+      })
+
+      host.appendChild(next)
       next.animate(
         [{ transform: `translateY(${d * 108}%)` }, { transform: 'translateY(0%)' }],
         { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
       )
-      olds.forEach(el => {
-        const anim = el.animate(
-          [{ transform: 'translateY(0%)' }, { transform: `translateY(${-d * 108}%)` }],
+      if (leaving) {
+        const currentTransform = getComputedStyle(leaving).transform
+        leaving.getAnimations().forEach(a => a.cancel())
+        const anim = leaving.animate(
+          [
+            { transform: currentTransform === 'none' ? 'translateY(0%)' : currentTransform },
+            { transform: `translateY(${-d * 108}%)` },
+          ],
           { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
         )
-        anim.onfinish = () => el.remove()
-      })
+        anim.onfinish = () => leaving.remove()
+      }
     }
 
     animateSlot(titleMaskRef.current, shortTitle(video.title))
